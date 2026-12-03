@@ -93,8 +93,9 @@ what you need, what the six values are, and what each container does.
   in the iOS app, and when a second computer's recording joins a dive, the one higher in it is
   shown by default. Every file you upload stays with the recording it came from and can be
   re-downloaded any time, and the per-sample profile is extracted and charted per recording, with a
-  switcher when a dive has more than one. A computer that chopped one dive in half logs it as two
-  dives, and **Merge** folds them back into one.
+  switcher when a dive has more than one. A computer that logged one dive in several pieces leaves
+  several dives, and **Merge** folds them back into one in a single step; a dive's page suggests
+  the merge where its pieces lie close together in time.
 - **Air consumption** — SAC and RMV derived automatically, including a per-tank breakdown across
   recorded gas switches, with a consumption trend on the Home page.
 - **Trips and species** — group dives into a liveaboard or a holiday week; track what you saw, with
