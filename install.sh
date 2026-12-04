@@ -129,7 +129,7 @@ if ! command -v docker >/dev/null 2>&1; then
 fi
 
 if ! DOCKER_INFO="$(docker info 2>&1)"; then
-    if printf '%s' "$DOCKER_INFO" | grep -qi 'permission denied'; then
+    if grep -qi 'permission denied' <<<"$DOCKER_INFO"; then
         die "Docker is installed but this user cannot talk to it.
 
   Add yourself to the \`docker\` group and log in again:
@@ -170,9 +170,9 @@ esac
 # usually another reverse proxy, which is a supported setup and a different install.
 port_taken() {
     if command -v ss >/dev/null 2>&1; then
-        ss -ltn 2>/dev/null | grep -qE "[:.]$1[[:space:]]"
+        grep -qE "[:.]$1[[:space:]]" < <(ss -ltn 2>/dev/null)
     elif command -v netstat >/dev/null 2>&1; then
-        netstat -ltn 2>/dev/null | grep -qE "[:.]$1[[:space:]]"
+        grep -qE "[:.]$1[[:space:]]" < <(netstat -ltn 2>/dev/null)
     elif command -v lsof >/dev/null 2>&1; then
         lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1
     else
@@ -316,14 +316,14 @@ while :; do
     TYPED="$DOMAIN"
     DOMAIN="$(printf '%s' "$DOMAIN" | tr '[:upper:]' '[:lower:]' | sed -e 's#^[a-z][a-z0-9+.-]*://##' -e 's#/.*$##' -e 's#[[:space:]]##g')"
 
-    if printf '%s' "$DOMAIN" | grep -qE '^([0-9]{1,3}\.){3}[0-9]{1,3}$'; then
+    if grep -qE '^([0-9]{1,3}\.){3}[0-9]{1,3}$' <<<"$DOMAIN"; then
         die "$DOMAIN is an IP address, and Caddy cannot get a certificate for one.
 
   That install is real and documented - it serves plain HTTP and gives up passkeys with it -
   but it is not this script's happy path. Follow the 'LAN / no domain' block at the bottom of
   example.env, or $DOCS/reverse-proxy.md."
     fi
-    if printf '%s' "$DOMAIN" | grep -qE '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$'; then
+    if grep -qE '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$' <<<"$DOMAIN"; then
         [ "$DOMAIN" = "$TYPED" ] || say "  ${DIM}using $DOMAIN$OFF"
         break
     fi
@@ -381,7 +381,7 @@ while :; do
         ask EMAIL_FROM_ADDRESS "Address the mail comes from:"
     fi
     EMAIL_FROM_ADDRESS="$(printf '%s' "$EMAIL_FROM_ADDRESS" | sed 's#[[:space:]]##g')"
-    if printf '%s' "$EMAIL_FROM_ADDRESS" | grep -qE '^[^@]+@[^@]+\.[^@]+$'; then
+    if grep -qE '^[^@]+@[^@]+\.[^@]+$' <<<"$EMAIL_FROM_ADDRESS"; then
         break
     fi
     [ -n "$TTY" ] || die "EMAIL_FROM_ADDRESS='$EMAIL_FROM_ADDRESS' is not an email address."
@@ -545,7 +545,7 @@ else
     # only get half right anyway. Behind NAT the two differ for a perfectly good reason,
     # which is why a mismatch is a warning and not a refusal.
     while IFS= read -r ADDR; do
-        if [ -n "$ADDR" ] && printf '%s\n' "$LOCAL" | grep -qxF "$ADDR"; then
+        if [ -n "$ADDR" ] && grep -qxF "$ADDR" <<<"$LOCAL"; then
             DNS_CONFIRMED=1
         fi
     done <<EOF
