@@ -101,6 +101,32 @@ then the two lines in `.env` that [configuration.md](configuration.md#the-map-re
 after that, and stored for everybody. Leaving it off is a supported choice too, and the lighter one:
 the renderer adds roughly 210 MB of memory at its peak.
 
+## Run the folded-dive backfill before you move past 0.7.0
+
+0.7.0 is the last release that carries the folded-dive backfill, and the release after it removes
+both the backfill and what it reads. Release 0.6.0 gave it as a command to run once after
+upgrading. It repairs dives merged before 0.6.0 from two records a dive computer logged apart: such a
+dive ends on the readings at the computer's restart — its cylinders' end pressures and its end CNS
+and OTU are the first record's, while its time and depth cover both — and the backfill rewrites
+those values from the files you uploaded, the way a merge writes them now. It reads the dives each
+merge took in, which are kept hidden until the release after 0.7.0 removes them, so a dive it has not
+repaired by then keeps the values it has.
+
+If this instance was first installed at 0.6.0 or later, or you already ran the backfill there,
+there is nothing to do. Otherwise run it on 0.6.0 or 0.7.0 before you upgrade further. An instance
+on 0.5.0 or earlier gets there by [pinning](#pin-the-version) `OPENDIVING_VERSION=0.7.0` in `.env`
+before `docker compose pull` — the default, `latest`, pulls past it — and then, once the api is up:
+
+```bash
+docker compose exec api python -m src.scripts.backfill_folded_dives --dry-run
+docker compose exec api python -m src.scripts.backfill_folded_dives
+```
+
+The dry run lists every value it would change and writes nothing. Running it twice is harmless: the
+second run finds nothing to change. A dive it can repair only in part — it cannot single out the dive
+that merge took in, or the dive holds another recording too — has its CNS and OTU repaired and its
+cylinders left as they are, and the run names it.
+
 ## Members bring people in through a connect link
 
 From the release after 0.7.0, a member of an `invite` instance no longer invites an address. They
