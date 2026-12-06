@@ -879,6 +879,14 @@ Nothing here phones home. What the app can be told to contact:
   — from `googleusercontent.com`, at account creation and never again — and stores it with everything
   else you host. That one is best-effort; a failure just means the account starts with initials.
 
+**Naming a contact contacts nobody.** The dive centers, shops and clubs the contact pickers and the
+contact form offer are listings from OpenStreetMap that ship inside the API image, built before
+the release and read from a file there, so what a diver types is matched on your server and goes
+to no one, OpenStreetMap included. Like the Commons records, the image is what refreshes them, and
+so is a removal: anyone listed can have a listing taken out by asking the project through
+<https://opendiving.app/support>, and your copy loses it at its next upgrade, with nothing for you
+to do. A contact a diver already saved from it is that diver's own and stays.
+
 There is no analytics of any kind. The web app's Content-Security-Policy narrows where anything
 could be *sent*: `connect-src` names this instance's own origin, its API and the host serving the
 basemap, and nothing else, in every configuration, so a `fetch`, an `XMLHttpRequest`, a WebSocket or
