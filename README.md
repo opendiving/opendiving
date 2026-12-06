@@ -66,6 +66,7 @@ what you need, what the six values are, and what each container does.
 | [Upgrade](docs/upgrade.md)                         | Pull, up, any step a release names, downgrades |
 | [Troubleshooting](docs/troubleshooting.md)         | Certificates, mail, rate limits, starting over |
 | [API access](docs/api-access.md)                   | Keys, MCP connections, and the schema          |
+| [Architecture & collaboration](docs/arc42/README.md) | Shared quality goals, component boundaries, and architecture decisions |
 
 ## Features
 
