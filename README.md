@@ -130,7 +130,10 @@ what you need, what the six values are, and what each container does.
   the desk opens on its own phone, for a day or until you revoke it.
 - **Contacts** — the dive centers, shops, schools, clubs and places you stayed, each kept once and
   picked from a list rather than typed again: for a dive, a course, a c-card, a gear service or a
-  part of a trip. A UDDF file's dive bases, shops and accommodation arrive as contacts.
+  part of a trip. Type a name and dive centers, shops and clubs from OpenStreetMap that the app
+  ships with are offered after your own contacts; picking one makes it a contact of yours with its
+  phone, email, website, address and position filled in. A UDDF file's dive bases, shops and
+  accommodation arrive as contacts.
 - **People** — who you dived, travelled and trained with: buddies, guides, instructors, fellow
   students, whoever came along. Each is kept once and picked from a list, with the role they had on
   that dive, trip or course, and a course's or a c-card's instructor is one of them. Connect one to
@@ -277,6 +280,8 @@ The api image also carries `divejson-raw`, which links libdivecomputer, licensed
 that licence, and a notice naming the libdivecomputer source it was built from, are in the image
 under `/usr/share/licenses/divejson-c/`.
 
-It carries the records of OpenDiving Commons too, and the AGPL does not cover them: they are a
-database under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with
-the notice naming their sources inside the file, `/code/app/data/commons_dive_sites.geojson`.
+It carries the records of OpenDiving Commons and the listings of dive centers, shops and clubs too,
+and the AGPL does not cover them: each is a database under the
+[Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with the notice naming
+its sources inside the file, `/code/app/data/commons_dive_sites.geojson` and
+`/code/app/data/listings.json`.
