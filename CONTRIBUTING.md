@@ -47,6 +47,30 @@ so the title becomes the commit subject on `main` and is the only thing that out
 branch never needs to be current with `main`: a maintainer adds a green PR to the merge queue, which
 squashes it onto `main` as it then stands, runs the required checks on that result and lands it.
 
+## Architecture decisions and cross-repository changes
+
+Read the shared [architecture and collaboration documentation](docs/arc42/README.md)
+before proposing a change that crosses the API, web/PWA, iOS, future Android,
+deployment, data portability or operator boundary. The [ADR index](docs/arc42/adr/README.md)
+contains the placement rule and template.
+
+The following is a proposed collaboration process for a cross-cutting product
+decision. It requires contributor and maintainer agreement before it is treated
+as a required workflow:
+
+1. Discuss it first only when the question is still open or broad.
+2. Add a short ADR with status `proposed` once there is a concrete direction.
+3. Implement after maintainers agree to accept the ADR, and link it from the
+   implementation PR.
+4. Replace an accepted decision with a new ADR rather than rewriting it.
+
+Keep implementation-local decisions in the repository that owns the component.
+This repository's `DECISIONS.md` remains the local record for the install bundle
+and product release mechanics; API, web and iOS work follows the record and
+contribution guidance in those repositories. An owning repository may separately
+propose and agree to adopt a local ADR collection. A `proposed` ADR is open for
+review, not an implementation commitment.
+
 ## Verifying a change to the bundle
 
 There is no CI that can tell you a compose file is right. What can be checked locally:
